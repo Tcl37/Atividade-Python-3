@@ -1,0 +1,34 @@
+def calcular_media(notas):
+    return sum(notas) / len(notas)
+
+estudantes = {}
+
+while True:
+    nome = input("Nome do estudante: ")
+
+    notas = []
+
+    for i in range(3):
+        nota = float(input(f"Digite a nota {i+1}: "))
+        notas.append(nota)
+
+    estudantes[nome] = notas
+
+    continuar = input("Cadastrar outro? (s/n): ")
+
+    if continuar.lower() != "s":
+        break
+
+print("\nResultado dos estudantes:")
+
+for nome, notas in estudantes.items():
+    media = calcular_media(notas)
+
+    if media >= 7:
+        situacao = "Aprovado"
+    elif media >= 5:
+        situacao = "Recuperação"
+    else:
+        situacao = "Reprovado"
+
+    print(f"{nome} - Média: {media:.2f} - {situacao}")
