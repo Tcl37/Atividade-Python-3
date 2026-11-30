@@ -1,0 +1,18 @@
+def autenticar(usuario, senha):
+    return usuario == "admin" and senha == "Python@2026"
+
+tentativas = 0
+
+while tentativas < 3:
+    usuario = input("Usuário: ")
+    senha = input("Senha: ")
+
+    if autenticar(usuario, senha):
+        print("Acesso autorizado!")
+        break
+    else:
+        tentativas += 1
+        print("Dados incorretos!")
+
+if tentativas == 3:
+    print("Acesso bloqueado!")
