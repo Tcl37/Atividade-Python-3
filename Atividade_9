@@ -1,0 +1,48 @@
+clientes = []
+
+def cadastrar_cliente():
+    nome = input("Nome: ")
+    email = input("E-mail: ")
+    telefone = input("Telefone: ")
+
+    cliente = {
+        "nome": nome,
+        "email": email,
+        "telefone": telefone
+    }
+
+    clientes.append(cliente)
+    print("Cliente cadastrado!")
+
+def pesquisar_cliente():
+    nome = input("Digite o nome para pesquisar: ")
+
+    for cliente in clientes:
+        if cliente["nome"].lower() == nome.lower():
+            print(cliente)
+            return
+
+    print("Cliente não encontrado!")
+
+def listar_clientes():
+    for cliente in clientes:
+        print(cliente)
+
+while True:
+    print("\n1 - Cadastrar cliente")
+    print("2 - Pesquisar cliente")
+    print("3 - Listar clientes")
+    print("4 - Encerrar")
+
+    opcao = input("Escolha: ")
+
+    if opcao == "1":
+        cadastrar_cliente()
+    elif opcao == "2":
+        pesquisar_cliente()
+    elif opcao == "3":
+        listar_clientes()
+    elif opcao == "4":
+        break
+    else:
+        print("Opção inválida!")
