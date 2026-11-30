@@ -1,0 +1,21 @@
+carrinho = []
+
+while True:
+    nome = input("Nome do produto: ")
+    quantidade = int(input("Quantidade: "))
+    preco = float(input("Preço: R$ "))
+
+    produto = {
+        "nome": nome,
+        "quantidade": quantidade,
+        "preco": preco
+    }
+
+    carrinho.append(produto)
+
+    continuar = input("Adicionar outro produto? (s/n): ")
+
+    if continuar.lower() != "s":
+        break
+
+print("\nTotal da compra: R$", calcular_total(carrinho))
