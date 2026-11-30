@@ -1,0 +1,26 @@
+def cadastrar_produto(produtos, nome, preco):
+    if preco > 0:
+        produtos[nome] = preco
+        return True
+    return False
+
+produtos = {}
+
+while True:
+    nome = input("Nome do produto: ")
+    preco = float(input("Preço: R$ "))
+
+    if cadastrar_produto(produtos, nome, preco):
+        print("Produto cadastrado!")
+    else:
+        print("Preço inválido!")
+
+    continuar = input("Deseja continuar? (s/n): ")
+
+    if continuar.lower() != "s":
+        break
+
+print("\nProdutos cadastrados:")
+
+for nome, preco in produtos.items():
+    print(f"{nome}: R$ {preco:.2f}")
