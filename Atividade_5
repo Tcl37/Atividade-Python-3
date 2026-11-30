@@ -1,0 +1,16 @@
+def validar_senha(senha):
+    return (
+        len(senha) >= 8
+        and any(c.isupper() for c in senha)
+        and any(c.islower() for c in senha)
+        and any(c.isdigit() for c in senha)
+    )
+
+while True:
+    senha = input("Digite uma senha: ")
+
+    if validar_senha(senha):
+        print("Senha válida!")
+        break
+    else:
+        print("Senha inválida! Tente novamente.")
